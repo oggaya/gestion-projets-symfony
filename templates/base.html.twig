@@ -31,11 +31,21 @@
                 ProjectFlow
             </a>
 
-            <div class="d-flex gap-2">
+            <div class="d-flex flex-wrap align-items-center gap-2">
                 <a href="{{ path('app_home') }}"
                    class="btn btn-outline-light">
                     Accueil
                 </a>
+                {% if app.user %}
+                    <span class="navbar-text text-light">Bonjour {{ app.user.username }}</span>
+                    <form method="post" action="{{ path('app_logout') }}" data-turbo="false">
+                        <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('logout') }}">
+                        <button class="btn btn-outline-light" type="submit">Se déconnecter</button>
+                    </form>
+                {% else %}
+                    <a href="{{ path('app_login') }}" class="btn btn-outline-light">Se connecter</a>
+                    <a href="{{ path('app_register') }}" class="btn btn-primary">S’inscrire</a>
+                {% endif %}
             </div>
 
         </div>

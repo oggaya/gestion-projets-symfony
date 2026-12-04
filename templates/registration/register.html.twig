@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription - ProjectFlow{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+        <section class="card shadow-sm p-4" aria-labelledby="register-title">
+            <h1 id="register-title" class="h3 mb-4">Créer un compte</h1>
+            {{ form_start(registrationForm, {attr: {'data-turbo': 'false'}}) }}
+                {{ form_errors(registrationForm) }}
+                {{ form_row(registrationForm.username) }}
+                {{ form_row(registrationForm.email) }}
+                {{ form_row(registrationForm.plainPassword) }}
+                {{ form_row(registrationForm.agreeTerms) }}
+                <button type="submit" class="btn btn-primary w-100">S’inscrire</button>
+            {{ form_end(registrationForm) }}
+            <p class="mt-3 mb-0">Déjà un compte ? <a href="{{ path('app_login') }}">Se connecter</a></p>
+        </section>
+    </div>
+</div>
+{% endblock %}
